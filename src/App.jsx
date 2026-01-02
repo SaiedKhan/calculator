@@ -87,7 +87,14 @@ function App() {
 
   return (
     <div className="calculator">
-      <div className="display">{display}</div>
+      <div className="display">
+        {previousValue !== null && operation && (
+          <div className="previous-operation">
+            {previousValue} {operation}
+          </div>
+        )}
+        <div className="current-value">{display}</div>
+      </div>
       <div className="buttons">
         <button className="btn function" onClick={handleClear}>AC</button>
         <button className="btn function" onClick={handleToggleSign}>+/-</button>
